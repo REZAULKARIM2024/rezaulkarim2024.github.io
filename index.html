@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezaul Karim — QA Automation Engineer / SDET</title>
+<meta name="description" content="Rezaul Karim — QA Automation Engineer / SDET. Selenium, Java, TestNG, Cucumber BDD, API testing, SQL validation, CI/CD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e12;
+    --bg-alt:#0d1218;
+    --card:#121820;
+    --card-hover:#161e27;
+    --border:#212a33;
+    --border-soft:#1a222a;
+    --text:#e7ecf0;
+    --text-muted:#8b96a3;
+    --text-dim:#5c6773;
+    --green:#35d399;
+    --green-dim:#1f7a5a;
+    --amber:#f0b429;
+    --red:#ef5b5b;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans:'IBM Plex Sans', -apple-system, sans-serif;
+    --maxw:1080px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--green-dim); color:#fff;}
+
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:2px solid var(--green);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* Faint scanline / grid texture on body */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+    mask-image:radial-gradient(ellipse 80% 50% at 50% 0%, #000 20%, transparent 75%);
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,14,18,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--mono); font-weight:700; font-size:14px;
+    letter-spacing:0.02em; color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green);}
+  nav.links{display:flex; gap:28px; font-family:var(--mono); font-size:13px;}
+  nav.links a{
+    color:var(--text-muted); text-decoration:none; padding:4px 0;
+    border-bottom:1px solid transparent; transition:color .15s, border-color .15s;
+  }
+  nav.links a:hover{color:var(--green); border-color:var(--green);}
+  .nav-toggle{display:none; background:none; border:1px solid var(--border); color:var(--text); font-family:var(--mono); font-size:12px; padding:8px 12px; border-radius:4px;}
+
+  @media (max-width:760px){
+    nav.links{display:none;}
+    nav.links.open{
+      display:flex; flex-direction:column; gap:0;
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--bg-alt); border-bottom:1px solid var(--border-soft);
+      padding:8px 28px 16px;
+    }
+    nav.links.open a{padding:10px 0; border-bottom:1px solid var(--border-soft);}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; z-index:1;
+    padding:88px 0 72px;
+    display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr; padding:56px 0 48px;} }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--green); display:inline-flex; align-items:center; gap:8px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:"//"; color:var(--text-dim);}
+
+  h1.name{
+    font-family:var(--mono); font-weight:800; font-size:clamp(34px, 5vw, 54px);
+    line-height:1.08; letter-spacing:-0.01em; margin-bottom:18px;
+  }
+  h1.name .role{
+    display:block; font-size:0.42em; font-weight:500; color:var(--text-muted);
+    margin-top:12px; letter-spacing:0;
+  }
+
+  .tagline{font-size:17px; color:var(--text-muted); max-width:46ch; margin-bottom:28px;}
+  .tagline strong{color:var(--text); font-weight:600;}
+
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px 18px; font-family:var(--mono); font-size:13px;
+    color:var(--text-dim); margin-bottom:30px;
+  }
+  .hero-meta span{display:flex; align-items:center; gap:6px;}
+
+  .hero-links{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; font-weight:600;
+    padding:11px 18px; border-radius:6px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+    border:1px solid var(--border);
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--green); color:#06110d; border-color:var(--green);}
+  .btn-primary:hover{background:#3fe0a8;}
+  .btn-ghost{background:transparent; color:var(--text); }
+  .btn-ghost:hover{border-color:var(--text-dim); background:var(--card);}
+
+  /* Terminal window */
+  .terminal{
+    background:var(--card); border:1px solid var(--border); border-radius:10px;
+    overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px; padding:12px 14px;
+    background:var(--bg-alt); border-bottom:1px solid var(--border);
+  }
+  .term-dot{width:10px; height:10px; border-radius:50%;}
+  .term-bar .term-dot:nth-child(1){background:#ef5b5b;}
+  .term-bar .term-dot:nth-child(2){background:#f0b429;}
+  .term-bar .term-dot:nth-child(3){background:#35d399;}
+  .term-title{font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-left:8px;}
+  .term-body{padding:20px 20px 24px; font-family:var(--mono); font-size:13px; line-height:1.9;}
+  .term-body .prompt{color:var(--text-muted);}
+  .term-body .prompt::before{content:"$ "; color:var(--green);}
+  .term-line{color:var(--text-muted);}
+  .term-pass{color:var(--green);}
+  .term-pass::before{content:"✓ "; }
+  .term-summary{color:var(--text); margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);}
+  .cursor{display:inline-block; width:7px; height:14px; background:var(--green); vertical-align:middle; animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative; z-index:1; padding:64px 0; border-top:1px solid var(--border-soft);}
+  .sec-head{margin-bottom:36px;}
+  .sec-label{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--text-dim); margin-bottom:8px;
+  }
+  .sec-title{font-family:var(--mono); font-size:26px; font-weight:700; letter-spacing:-0.01em;}
+  .sec-sub{color:var(--text-muted); margin-top:10px; max-width:60ch;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:2fr 1fr; gap:48px;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .profile-card{
+    position:relative; border-radius:10px; overflow:hidden;
+    border:1px solid var(--border); margin-bottom:16px;
+  }
+  .profile-card img{
+    display:block; width:100%; aspect-ratio:4/5; object-fit:cover;
+    filter:grayscale(15%) contrast(1.03);
+  }
+  .profile-badge{
+    position:absolute; bottom:10px; left:10px;
+    font-family:var(--mono); font-size:11px; color:var(--green);
+    background:rgba(10,14,18,0.85); border:1px solid var(--green-dim);
+    padding:4px 9px; border-radius:20px; backdrop-filter:blur(4px);
+  }
+  .about-body p{color:var(--text-muted); margin-bottom:16px; max-width:62ch;}
+  .facts{display:flex; flex-direction:column; gap:14px;}
+  .fact{
+    background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 16px;
+  }
+  .fact .k{font-family:var(--mono); font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.08em;}
+  .fact .v{font-size:14px; margin-top:4px; color:var(--text);}
+
+  /* ---------- SKILLS (test suites) ---------- */
+  .suites{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;}
+  @media (max-width:760px){ .suites{grid-template-columns:1fr;} }
+  .suite{
+    background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 22px;
+    transition:border-color .15s, background .15s;
+  }
+  .suite:hover{border-color:var(--green-dim); background:var(--card-hover);}
+  .suite-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+  .suite-name{font-family:var(--mono); font-weight:600; font-size:14px;}
+  .suite-status{
+    font-family:var(--mono); font-size:11px; color:var(--green);
+    background:rgba(53,211,153,0.1); border:1px solid var(--green-dim);
+    padding:3px 8px; border-radius:20px;
+  }
+  .tag-row{display:flex; flex-wrap:wrap; gap:7px;}
+  .tag{
+    font-family:var(--mono); font-size:12px; color:var(--text-muted);
+    background:var(--bg-alt); border:1px solid var(--border-soft); border-radius:5px; padding:4px 9px;
+  }
+
+  /* ---------- EXPERIENCE (timeline) ---------- */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--border);
+  }
+  .job{position:relative; margin-bottom:44px;}
+  .job:last-child{margin-bottom:0;}
+  .job::before{
+    content:""; position:absolute; left:-28px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--green);
+  }
+  .job-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:4px;}
+  .job-role{font-family:var(--mono); font-weight:700; font-size:16px;}
+  .job-dates{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-left:auto;}
+  .job-co{color:var(--green); font-size:14px; font-weight:600; margin-bottom:12px;}
+  .job ul{padding-left:18px; color:var(--text-muted);}
+  .job li{margin-bottom:7px; font-size:14.5px;}
+  .job li::marker{color:var(--text-dim);}
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:18px;}
+  @media (max-width:760px){ .projects-grid{grid-template-columns:1fr;} }
+  .proj{
+    background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 22px;
+    display:flex; flex-direction:column; gap:12px;
+    transition:border-color .15s, background .15s;
+  }
+  .proj:hover{border-color:var(--green-dim); background:var(--card-hover);}
+  .proj-title{font-family:var(--mono); font-weight:600; font-size:14.5px;}
+  .proj-desc{color:var(--text-muted); font-size:13.5px;}
+  .proj-metrics{display:flex; flex-wrap:wrap; gap:8px;}
+  .proj-metric{
+    font-family:var(--mono); font-size:11px; color:var(--green);
+    background:rgba(53,211,153,0.08); border:1px solid var(--green-dim);
+    padding:3px 9px; border-radius:20px;
+  }
+  .proj-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto;}
+  .proj-tags .tag{font-size:11px; padding:3px 8px;}
+  .proj-link{
+    font-family:var(--mono); font-size:12px; color:var(--green); text-decoration:none;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .proj-link:hover{text-decoration:underline;}
+
+  /* Featured project */
+  .proj-featured{
+    grid-column:1 / -1;
+    background:linear-gradient(155deg, var(--card) 0%, #0f1a16 100%);
+    border:1px solid var(--green-dim);
+    border-radius:12px; padding:28px 30px;
+    display:grid; grid-template-columns:1.3fr 1fr; gap:28px;
+  }
+  @media (max-width:760px){ .proj-featured{grid-template-columns:1fr;} }
+  .proj-featured .featured-tag{
+    font-family:var(--mono); font-size:11px; color:var(--green); letter-spacing:0.1em;
+    text-transform:uppercase; margin-bottom:10px; display:block;
+  }
+  .proj-featured .proj-title{font-size:19px; margin-bottom:10px;}
+  .proj-featured .proj-desc{font-size:14px; margin-bottom:14px;}
+  .featured-stats{display:grid; grid-template-columns:1fr 1fr; gap:10px; align-content:start;}
+  .fstat{background:var(--bg-alt); border:1px solid var(--border-soft); border-radius:8px; padding:12px 14px;}
+  .fstat .num{font-family:var(--mono); font-weight:700; font-size:19px; color:var(--green);}
+  .fstat .lbl{font-size:11px; color:var(--text-dim); margin-top:2px;}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:700px){ .edu-grid{grid-template-columns:1fr;} }
+  .edu{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 22px;}
+  .edu .deg{font-family:var(--mono); font-weight:600; font-size:14.5px; margin-bottom:4px;}
+  .edu .sch{color:var(--green); font-size:13.5px; margin-bottom:4px;}
+  .edu .yr{font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-log{
+    font-family:var(--mono); background:var(--card); border:1px solid var(--border);
+    border-radius:10px; padding:8px 24px 6px;
+  }
+  .cert-cat{padding:18px 0; border-bottom:1px solid var(--border-soft);}
+  .cert-cat:last-child{border-bottom:none;}
+  .cert-cat-title{
+    font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--green);
+    margin-bottom:10px;
+  }
+  .cert-cat-title::before{content:"# ";color:var(--text-dim);}
+  .cert-row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+    padding:9px 0; border-top:1px dashed var(--border-soft);
+  }
+  .cert-row:first-of-type{border-top:none;}
+  .cert-main{display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .cert-name{color:var(--text); font-size:13.5px; font-family:var(--sans); font-weight:500;}
+  .cert-issuer{color:var(--text-dim); font-size:11.5px;}
+  .cert-right{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+  .cert-date{color:var(--text-dim); font-size:11px; white-space:nowrap;}
+  .cert-link{color:var(--green); font-size:11px; text-decoration:none; white-space:nowrap;}
+  .cert-link:hover{text-decoration:underline;}
+  .cert-note{
+    font-family:var(--mono); font-size:12.5px; color:var(--text-muted); margin-top:16px;
+    text-align:center;
+  }
+  .cert-note a{color:var(--green); text-decoration:none;}
+  .cert-note a:hover{text-decoration:underline;}
+  @media (max-width:600px){
+    .cert-row{flex-direction:column; align-items:flex-start; gap:4px;}
+    .cert-right{gap:10px;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    text-align:center; padding:80px 0 100px;
+  }
+  .contact .sec-title{font-size:32px;}
+  .contact p{color:var(--text-muted); max-width:52ch; margin:14px auto 30px;}
+  .contact .hero-links{justify-content:center;}
+
+  footer{
+    border-top:1px solid var(--border-soft); padding:26px 0; text-align:center;
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span>rezaul.karim</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">menu</button>
+    <nav class="links" id="navLinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#education">education</a>
+      <a href="#certifications">certifications</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div>
+      <div class="eyebrow">available for new opportunities</div>
+      <h1 class="name">Rezaul Karim<span class="role">QA Automation Engineer / SDET</span></h1>
+      <p class="tagline">I write the tests that catch what everyone else missed. <strong>3+ years</strong> building Selenium/Java automation frameworks, validating APIs and backend data, and keeping releases honest.</p>
+      <div class="hero-meta">
+        <span>📍 Brooklyn, NY</span>
+        <span>✉️ rknyc2021@gmail.com</span>
+      </div>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="mailto:rknyc2021@gmail.com">Get in touch</a>
+        <a class="btn btn-ghost" href="https://github.com/REZAULKARIM2024" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/rezaul-karim-803a3b273" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://www.credly.com/users/rezaul-karim.44a8e932" target="_blank" rel="noopener">Credly</a>
+      </div>
+    </div>
+
+    <div class="terminal" aria-hidden="true">
+      <div class="term-bar">
+        <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+        <span class="term-title">run-suite.sh</span>
+      </div>
+      <div class="term-body">
+        <div class="prompt">run-suite --candidate rezaul-karim --env production</div>
+        <div class="term-line term-pass">manual &amp; functional testing ... passed</div>
+        <div class="term-line term-pass">automation frameworks ......... passed</div>
+        <div class="term-line term-pass">api &amp; backend validation ...... passed</div>
+        <div class="term-summary">3 suites, 0 failures, 3+ yrs experience<span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head">
+      <div class="sec-label">01 · about</div>
+      <h2 class="sec-title">Who I am</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-body">
+        <p>I'm a QA Automation Engineer / SDET with experience across manual testing, automation, API testing, database validation, and Agile delivery. I build Selenium WebDriver frameworks in Java with TestNG, Cucumber BDD, Maven, and the Page Object Model, and wire them into Jenkins CI/CD so regressions get caught before they reach a release branch.</p>
+        <p>On the API side, I test REST endpoints with Postman and Rest Assured and back that up with SQL queries against the underlying database, so I'm not just checking that a response looks right — I'm checking that the data behind it actually is right.</p>
+        <p>I work well with product owners, developers, and business analysts to turn user stories into real test coverage, and I keep QA documentation and defect tracking (Jira/Zephyr) clear enough that release readiness is never a guessing game.</p>
+      </div>
+      <div class="facts">
+        <div class="profile-card">
+          <img src="assets/profile.jpg" alt="Rezaul Karim, QA Automation Engineer / SDET">
+          <span class="profile-badge">✓ Rezaul Karim</span>
+        </div>
+        <div class="fact"><div class="k">Based in</div><div class="v">Brooklyn, NY</div></div>
+        <div class="fact"><div class="k">Experience</div><div class="v">3+ years, manual &amp; automation QA</div></div>
+        <div class="fact"><div class="k">Core stack</div><div class="v">Selenium · Java · TestNG · Cucumber</div></div>
+        <div class="fact"><div class="k">Currently</div><div class="v">QA Automation Engineer @ Transfotech Global Corp</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <div class="sec-label">02 · skills</div>
+      <h2 class="sec-title">Test suites</h2>
+      <p class="sec-sub">The disciplines I run on every project — grouped the way I'd group them in an actual test plan.</p>
+    </div>
+    <div class="suites">
+      <div class="suite">
+        <div class="suite-head"><span class="suite-name">Manual &amp; Functional Testing</span><span class="suite-status">passing</span></div>
+        <div class="tag-row">
+          <span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">Smoke</span>
+          <span class="tag">Sanity</span><span class="tag">Integration</span><span class="tag">System</span>
+          <span class="tag">UAT</span><span class="tag">Black-Box</span><span class="tag">Cross-Browser</span>
+        </div>
+      </div>
+      <div class="suite">
+        <div class="suite-head"><span class="suite-name">Automation Frameworks</span><span class="suite-status">passing</span></div>
+        <div class="tag-row">
+          <span class="tag">Selenium WebDriver</span><span class="tag">Java</span><span class="tag">TestNG</span>
+          <span class="tag">Cucumber BDD</span><span class="tag">Maven</span><span class="tag">Page Object Model</span>
+          <span class="tag">Playwright</span><span class="tag">Selenium Grid</span><span class="tag">Sauce Labs</span>
+        </div>
+      </div>
+      <div class="suite">
+        <div class="suite-head"><span class="suite-name">API &amp; Web Services</span><span class="suite-status">passing</span></div>
+        <div class="tag-row">
+          <span class="tag">Postman</span><span class="tag">Rest Assured</span><span class="tag">REST API</span>
+          <span class="tag">SOAP concepts</span><span class="tag">HTTP methods</span><span class="tag">API auth</span>
+        </div>
+      </div>
+      <div class="suite">
+        <div class="suite-head"><span class="suite-name">Database Validation</span><span class="suite-status">passing</span></div>
+        <div class="tag-row">
+          <span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span>
+          <span class="tag">Oracle</span><span class="tag">SQL Server</span><span class="tag">SQLite</span>
+        </div>
+      </div>
+      <div class="suite">
+        <div class="suite-head"><span class="suite-name">CI/CD &amp; Tooling</span><span class="suite-status">passing</span></div>
+        <div class="tag-row">
+          <span class="tag">Jenkins</span><span class="tag">Git</span><span class="tag">GitHub Actions</span>
+          <span class="tag">Allure Report</span><span class="tag">Jira</span><span class="tag">Zephyr</span><span class="tag">Eclipse</span>
+        </div>
+      </div>
+      <div class="suite">
+        <div class="suite-head"><span class="suite-name">Methods &amp; Platforms</span><span class="suite-status">passing</span></div>
+        <div class="tag-row">
+          <span class="tag">Agile Scrum</span><span class="tag">Waterfall</span><span class="tag">BDD</span>
+          <span class="tag">SDLC</span><span class="tag">STLC</span><span class="tag">AWS</span><span class="tag">iOS / Android</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head">
+      <div class="sec-label">03 · experience</div>
+      <h2 class="sec-title">Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="job">
+        <div class="job-head">
+          <span class="job-role">QA Automation Engineer</span>
+          <span class="job-dates">Mar 2024 — Present</span>
+        </div>
+        <div class="job-co">Transfotech Global Corp</div>
+        <ul>
+          <li>Build and maintain Selenium WebDriver automation using Java, TestNG, Cucumber BDD, Maven, and the Page Object Model to strengthen regression coverage and cut down repetitive manual testing.</li>
+          <li>Write BDD feature files, step definitions, and reusable page objects tied directly to business requirements and acceptance criteria.</li>
+          <li>Test REST APIs with Postman and validate backend data with SQL across relational databases to confirm data accuracy and system integrations.</li>
+          <li>Integrate automated tests into Jenkins CI/CD pipelines and manage source through Git/GitHub for continuous testing and faster release feedback.</li>
+          <li>Track defects in Jira/Zephyr with clear reproduction steps, severity, and retesting notes, and support sprint planning, triage, and release validation.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head">
+          <span class="job-role">QA Analyst</span>
+          <span class="job-dates">Oct 2023 — Feb 2024</span>
+        </div>
+        <div class="job-co">Testlio</div>
+        <ul>
+          <li>Led test planning, execution, defect management, and quality reporting for enterprise applications across Agile and Waterfall projects.</li>
+          <li>Reviewed requirements and acceptance criteria to surface test scenarios, coverage gaps, and risk areas before execution.</li>
+          <li>Ran black-box, API (Postman/Rest Assured), and SQL database testing to verify functionality and data integrity.</li>
+          <li>Managed the full defect lifecycle in Jira and published QA metrics to support release-readiness decisions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head">
+      <div class="sec-label">04 · projects</div>
+      <h2 class="sec-title">QA automation projects</h2>
+      <p class="sec-sub">Ten frameworks covering web, mobile, API, accessibility, security, and performance testing — each built with the tool that actually fits the layer.</p>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Featured -->
+      <div class="proj-featured">
+        <div>
+          <span class="featured-tag">★ flagship project</span>
+          <div class="proj-title">Branch Teller — Core Banking Platform &amp; Test Automation Suite</div>
+          <div class="proj-desc">A full-stack core banking simulation demonstrating end-to-end SDET ownership: designed, built, and tested a production-style banking platform across desktop, API, and web layers, then automated it with three tool-appropriate automation layers. Covers KYC, deposits/transfers, EMI loans, double-entry GL, AML monitoring, and maker-checker approvals.</div>
+          <div class="proj-tags">
+            <span class="tag">Java 17</span><span class="tag">React 19 + TS</span><span class="tag">MySQL 8</span><span class="tag">JUnit 5</span><span class="tag">Cucumber 7</span><span class="tag">REST Assured</span><span class="tag">Selenium 4</span><span class="tag">AssertJ-Swing</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span>
+          </div>
+          <div style="margin-top:14px;">
+            <a class="proj-link" href="https://github.com/REZAULKARIM2024/branch-teller-pos" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+        <div class="featured-stats">
+          <div class="fstat"><div class="num">450</div><div class="lbl">tests green in CI, 100% pass</div></div>
+          <div class="fstat"><div class="num">3</div><div class="lbl">automation layers (API/Web/Desktop)</div></div>
+          <div class="fstat"><div class="num">117</div><div class="lbl">Java files</div></div>
+          <div class="fstat"><div class="num">60+</div><div class="lbl">database tables, 5-locale i18n</div></div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">NY Coffee Co. — Point of Sale System</div>
+        <div class="proj-desc">Full-featured Java Swing POS for a coffee shop chain — checkout, payroll, time clock, inventory, delivery, and supplier management, backed by MySQL and a hand-built REST API.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">58 tests · unit + API + UI</span>
+          <span class="proj-metric">JaCoCo coverage gate</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Java</span><span class="tag">JUnit 5</span><span class="tag">Maven</span><span class="tag">Postman</span><span class="tag">Cucumber</span><span class="tag">Selenium</span><span class="tag">Docker</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/NY-Coffee-Co.-Point-of-Sale-System" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">OpenEMR Automation — Healthcare EMR BDD Framework</div>
+        <div class="proj-desc">End-to-end clinical workflow automation against the live OpenEMR public demo — login, patient onboarding, and insurance flows, driven by BDD.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">91/91 tests passing</span>
+          <span class="proj-metric">79 BDD scenarios</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Java 11</span><span class="tag">Selenium 4</span><span class="tag">Cucumber 7</span><span class="tag">TestNG</span><span class="tag">REST Assured</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/OpenEMR_Automation" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">OrangeHRM — BDD Test Automation Framework</div>
+        <div class="proj-desc">Multi-layer framework against a live HR management app — UI/BDD, API, accessibility, security headers, and performance in one suite.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">72 tests · 100% pass</span>
+          <span class="proj-metric">50 BDD scenarios</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Java</span><span class="tag">Selenium</span><span class="tag">Cucumber BDD</span><span class="tag">REST Assured</span><span class="tag">axe-core</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/OrangeHRM-BDD-Test-Automation-Framework" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">ParaBank BDD Test Automation Framework</div>
+        <div class="proj-desc">Enterprise banking test suite covering account creation, login, fund transfers, and bill pay — UI, API, accessibility, and performance layered together.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">100+ BDD scenarios</span>
+          <span class="proj-metric">30+ API endpoints</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Java</span><span class="tag">Selenium</span><span class="tag">Cucumber BDD</span><span class="tag">TestNG</span><span class="tag">REST Assured</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/ParaBank-BDD-Test-Automation-Framework" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">NorthFace Automation — Multi-Layer BDD Framework</div>
+        <div class="proj-desc">Enterprise-grade UI + API + database framework built on a Selenium/Playwright hybrid, standardized across multiple QA teams.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">150+ BDD scenarios</span>
+          <span class="proj-metric">85%+ coverage</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Selenium</span><span class="tag">Playwright</span><span class="tag">Java</span><span class="tag">Cucumber</span><span class="tag">REST Assured</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/NorthFace-Automationexercise_Automation-Framework" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">Android Appium Test Framework</div>
+        <div class="proj-desc">Mobile automation across two Android apps (MyDemo App + Google ApiDemos) with a full Page Object Model and data-driven test design.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">75+ tests · 12 categories</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Java 17</span><span class="tag">Appium 3</span><span class="tag">UiAutomator2</span><span class="tag">TestNG</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/AndroidAppiumTest-Framework" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">Appium Mobile Automation — Android ApiDemos</div>
+        <div class="proj-desc">Page Object Model mobile framework built incrementally against Google's ApiDemos app — touch gestures, forms, and navigation.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">Built incrementally, screen by screen</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Appium</span><span class="tag">Java</span><span class="tag">TestNG</span><span class="tag">Page Object Model</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/AppiumMobileAutomation_Framework-ApiDemos" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">Amazon Cypress JavaScript — E2E Automation</div>
+        <div class="proj-desc">Full e-commerce workflow automation against Amazon.com — login, search, cart, and checkout — in Cypress with a BDD layer.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">50+ test scenarios</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Cypress 14</span><span class="tag">JavaScript</span><span class="tag">Cucumber.js</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/Amazon-Cypress-JavaScript-Automation" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">QaBrains Automation — Python BDD Framework</div>
+        <div class="proj-desc">Modern Python framework pairing Playwright with Behave for BDD, built to compare against the Java/Selenium stack used elsewhere in the portfolio.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">Smoke + regression tagging</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">Behave</span><span class="tag">Allure</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/QaBrainsAutomation_Python" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head">
+      <div class="sec-label">05 · education</div>
+      <h2 class="sec-title">Background</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu">
+        <div class="deg">A.A.S., Computer Information Systems</div>
+        <div class="sch">City University of New York</div>
+        <div class="yr">2023 · New York, NY</div>
+      </div>
+      <div class="edu">
+        <div class="deg">B.B.A., Business Administration</div>
+        <div class="sch">National University of Bangladesh</div>
+        <div class="yr">Bangladesh</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="sec-head">
+      <div class="sec-label">06 · certifications</div>
+      <h2 class="sec-title">credentials.log</h2>
+      <p class="sec-sub">Continuous learning across QA, automation, and applied AI — the ones most relevant to the work.</p>
+    </div>
+    <div class="cert-log">
+
+      <div class="cert-cat">
+        <div class="cert-cat-title">qa &amp; testing</div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Foundations of Software Testing and Validation</span><span class="cert-issuer">University of Leeds</span></div>
+          <div class="cert-right"><span class="cert-date">Jun 2024</span><a class="cert-link" href="https://coursera.org/share/c2d85348bd7d030e93ae799d87a94836" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Advanced TestNG Framework and Integration with Selenium</span><span class="cert-issuer">Coursera</span></div>
+          <div class="cert-right"><span class="cert-date">Jul 2024</span><a class="cert-link" href="https://coursera.org/share/b0acd03cb2d115654186ccd962d8949d" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Create Your First Automation Script Using Selenium and Java</span><span class="cert-issuer">Coursera</span></div>
+          <div class="cert-right"><span class="cert-date">Jul 2024</span><a class="cert-link" href="https://coursera.org/share/f638322f143c58ff85f20f686e224a7d" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Testing for Web Accessibility With Accessibility Insights</span><span class="cert-issuer">Coursera</span></div>
+          <div class="cert-right"><span class="cert-date">Jul 2024</span><a class="cert-link" href="https://coursera.org/share/eac22b8d3f1175401e284159123e1f5e" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Cucumber BDD Made Easy + Automation Framework Design</span><span class="cert-issuer">Packt</span></div>
+          <div class="cert-right"><span class="cert-date">May 2025</span><a class="cert-link" href="https://coursera.org/share/94fcf98c0509fa26bd89982fe113dd3d" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+      </div>
+
+      <div class="cert-cat">
+        <div class="cert-cat-title">programming &amp; automation</div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Advanced Java Programming and Web Development</span><span class="cert-issuer">Packt</span></div>
+          <div class="cert-right"><span class="cert-date">Nov 2024</span><a class="cert-link" href="https://coursera.org/share/b61d17a2c298e4af92406bdb88fece3a" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Google IT Automation with Python — Professional Certificate</span><span class="cert-issuer">Google</span></div>
+          <div class="cert-right"><span class="cert-date">Sep 2024</span><span class="cert-link" style="color:var(--text-dim);">verified</span></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Introduction to Git and GitHub</span><span class="cert-issuer">Google</span></div>
+          <div class="cert-right"><span class="cert-date">Aug 2024</span><a class="cert-link" href="https://coursera.org/share/33cd4f24be0c6d702976b7ced95ef8a2" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+      </div>
+
+      <div class="cert-cat">
+        <div class="cert-cat-title">ai &amp; emerging tech</div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Generative AI for Everyone</span><span class="cert-issuer">DeepLearning.AI</span></div>
+          <div class="cert-right"><span class="cert-date">Aug 2025</span><span class="cert-link" style="color:var(--text-dim);">ID Q4GC2P40S9A7</span></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Introduction to Agile Development and Scrum</span><span class="cert-issuer">IBM</span></div>
+          <div class="cert-right"><span class="cert-date">Feb 2025</span><span class="cert-link" style="color:var(--text-dim);">ID X6VD4J1CLJT0</span></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Introduction to DevOps</span><span class="cert-issuer">IBM</span></div>
+          <div class="cert-right"><span class="cert-date">Jan 2025</span><span class="cert-link" style="color:var(--text-dim);">ID V3GKF3YUC2OA</span></div>
+        </div>
+      </div>
+
+    </div>
+    <p class="cert-note">+ 40 more certifications in AI, cloud, and cybersecurity — full badge list on <a href="https://www.credly.com/users/rezaul-karim.44a8e932" target="_blank" rel="noopener">Credly</a> or <a href="https://www.coursera.org/user/2641006425ef5faacb43c824d17cb940" target="_blank" rel="noopener">Coursera</a></p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="sec-label">07 · contact</div>
+    <h2 class="sec-title">Let's talk quality</h2>
+    <p>Open to QA Automation / SDET roles, contract work, or just a conversation about testing. My inbox is open.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:rknyc2021@gmail.com">✉️ rknyc2021@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/REZAULKARIM2024" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/rezaul-karim-803a3b273" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://www.credly.com/users/rezaul-karim.44a8e932" target="_blank" rel="noopener">Credly</a>
+      <a class="btn btn-ghost" href="https://www.coursera.org/user/2641006425ef5faacb43c824d17cb940" target="_blank" rel="noopener">Coursera</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Designed &amp; built by Rezaul Karim · Hosted on GitHub Pages
+</footer>
+
+<script>
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
