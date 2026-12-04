@@ -296,9 +296,16 @@
   .fstat .lbl{font-size:11px; color:var(--text-dim); margin-top:2px;}
 
   /* ---------- EDUCATION ---------- */
-  .edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
-  @media (max-width:700px){ .edu-grid{grid-template-columns:1fr;} }
+  .edu-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;}
+  @media (max-width:900px){ .edu-grid{grid-template-columns:1fr;} }
   .edu{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 22px;}
+  .edu-current{border-color:var(--green-dim);}
+  .edu .edu-badge{
+    display:inline-block; margin-top:10px;
+    font-family:var(--mono); font-size:11px; color:var(--amber);
+    background:rgba(240,180,41,0.08); border:1px solid rgba(240,180,41,0.35);
+    padding:3px 9px; border-radius:20px;
+  }
   .edu .deg{font-family:var(--mono); font-weight:600; font-size:14.5px; margin-bottom:4px;}
   .edu .sch{color:var(--green); font-size:13.5px; margin-bottom:4px;}
   .edu .yr{font-family:var(--mono); font-size:12px; color:var(--text-dim);}
@@ -527,7 +534,7 @@
     <div class="sec-head">
       <div class="sec-label">04 · projects</div>
       <h2 class="sec-title">QA automation projects</h2>
-      <p class="sec-sub">Ten frameworks covering web, mobile, API, accessibility, security, and performance testing — each built with the tool that actually fits the layer.</p>
+      <p class="sec-sub">Fourteen projects covering web, mobile, API, accessibility, security, and performance testing, plus AI-assisted QA tooling — each built with the tool that actually fits the layer.</p>
     </div>
     <div class="projects-grid">
 
@@ -550,6 +557,54 @@
           <div class="fstat"><div class="num">117</div><div class="lbl">Java files</div></div>
           <div class="fstat"><div class="num">60+</div><div class="lbl">database tables, 5-locale i18n</div></div>
         </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">MeridianHealth — Playwright Test Automation</div>
+        <div class="proj-desc">A full-stack healthcare demo (React frontend, Express/MySQL backend) built alongside a from-scratch Playwright suite covering signup, appointment booking, pharmacy checkout, and trial matching.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">Signup · booking · checkout · trial matching</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">TypeScript</span><span class="tag">Playwright</span><span class="tag">React</span><span class="tag">Express</span><span class="tag">MySQL</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/MeridianHealth-test-automation" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">Browser Testing Agent — LLM-Driven E2E</div>
+        <div class="proj-desc">An LLM-driven browser test agent built with a QA engineer's mindset: the model proposes actions, but deterministic code decides pass or fail. Describe a test goal in plain English and the agent runs it.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">AI proposes · code verifies</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Python</span><span class="tag">LLM</span><span class="tag">Browser automation</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/browser-testing-agent" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">QA Test Case Agent</div>
+        <div class="proj-desc">An AI agent that turns a plain-text user story or requirement into a structured set of test cases covering positive, negative, edge, and boundary scenarios.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">User story → structured test cases</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Python</span><span class="tag">AI agent</span><span class="tag">Test design</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/qa-test-case-agent" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-title">RAG Chatbot — Q&amp;A Over Your Own Docs</div>
+        <div class="proj-desc">A Retrieval-Augmented Generation chatbot that answers questions about your own documents (resume, project notes, certificates, QA runbooks) using local embeddings.</div>
+        <div class="proj-metrics">
+          <span class="proj-metric">Local embeddings</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">Python</span><span class="tag">RAG</span><span class="tag">sentence-transformers</span>
+        </div>
+        <a class="proj-link" href="https://github.com/REZAULKARIM2024/rag-chatbot" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
 
       <div class="proj">
@@ -675,6 +730,12 @@
       <h2 class="sec-title">Background</h2>
     </div>
     <div class="edu-grid">
+      <div class="edu edu-current">
+        <div class="deg">B.S., Information Science</div>
+        <div class="sch">City University of New York (CUNY)</div>
+        <div class="yr">New York, NY</div>
+        <span class="edu-badge">in progress</span>
+      </div>
       <div class="edu">
         <div class="deg">A.A.S., Computer Information Systems</div>
         <div class="sch">City University of New York</div>
@@ -734,6 +795,38 @@
         <div class="cert-row">
           <div class="cert-main"><span class="cert-name">Introduction to Git and GitHub</span><span class="cert-issuer">Google</span></div>
           <div class="cert-right"><span class="cert-date">Aug 2024</span><a class="cert-link" href="https://coursera.org/share/33cd4f24be0c6d702976b7ced95ef8a2" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+      </div>
+
+      <div class="cert-cat">
+        <div class="cert-cat-title">data &amp; analytics</div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Google Data Analytics Professional Certificate (v.3)</span><span class="cert-issuer">Credly by Pearson</span></div>
+          <div class="cert-right"><span class="cert-date">Dec 2026</span><a class="cert-link" href="https://www.credly.com/badges/4f649635-4319-4e8b-894f-cb1420febb7c/linked_in_profile" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Google Data Analytics Specialization</span><span class="cert-issuer">Google</span></div>
+          <div class="cert-right"><span class="cert-date">Dec 2026</span><a class="cert-link" href="https://coursera.org/share/2286a703428aeb140017450e2473491a" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">SQL (Intermediate)</span><span class="cert-issuer">HackerRank</span></div>
+          <div class="cert-right"><span class="cert-date">Nov 2026</span><a class="cert-link" href="https://www.hackerrank.com/certificates/57d23074d17b" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+      </div>
+
+      <div class="cert-cat">
+        <div class="cert-cat-title">it support &amp; security</div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Google IT Support Professional Certificate (v.3)</span><span class="cert-issuer">Credly by Pearson</span></div>
+          <div class="cert-right"><span class="cert-date">Nov 2026</span><a class="cert-link" href="https://www.credly.com/badges/c51ce413-2371-4958-abcf-ad237f05a428/public_url" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Google IT Support Specialization</span><span class="cert-issuer">Google</span></div>
+          <div class="cert-right"><span class="cert-date">Nov 2026</span><a class="cert-link" href="https://coursera.org/share/b8f64dd98473d10c47627760cd55f0d8" target="_blank" rel="noopener">verify →</a></div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-main"><span class="cert-name">Google Cybersecurity Specialization</span><span class="cert-issuer">Google</span></div>
+          <div class="cert-right"><span class="cert-date">Jul 2023</span><a class="cert-link" href="https://coursera.org/share/99db252b0e50b8a9ee9835302b102c71" target="_blank" rel="noopener">verify →</a></div>
         </div>
       </div>
 
